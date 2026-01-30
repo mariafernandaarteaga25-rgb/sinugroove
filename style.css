@@ -1,0 +1,57 @@
+/* ===== EXPLOSIONES ===== */
+.flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent 70%);
+  animation: flash 0.35s ease-out;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.shake {
+  animation: shake 0.25s;
+}
+
+@keyframes shake {
+  0% { transform: translate(0); }
+  25% { transform: translate(3px, -3px); }
+  50% { transform: translate(-3px, 3px); }
+  75% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+<head>
+  <meta charset="UTF-8">
+  <title>Sinú Groove</title>
+
+  <style>
+    /* ===== PARTÍCULAS DORADAS ===== */
+    .particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #ffd966, #d4af37);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+      animation: spark 0.8s ease-out forwards;
+    }
+
+    @keyframes spark {
+      from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.2);
+      }
+    }
+  </style>
+
+</head>
+

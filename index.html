@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sinú Groove · Porro Alternativo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #061913;
+  color: #f3f3f3;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.wrapper {
+  max-width: 900px;
+  margin: auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.pulse {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 0 auto 40px;
+  background: rgba(212,175,55,0.25);
+  box-shadow: 0 0 50px rgba(212,175,55,0.6);
+  cursor: pointer;
+  animation: pulse 2.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(0.9); }
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 4rem;
+  letter-spacing: 4px;
+}
+
+h1 span { color: #d4af37; }
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.manifesto {
+  font-size: 1.2rem;
+  line-height: 2;
+  max-width: 700px;
+  margin: auto;
+  margin-bottom: 40px;
+}
+
+.quote {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  font-size: 1.3rem;
+  opacity: 0.9;
+  margin-bottom: 50px;
+}
+
+footer {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<section class="wrapper">
+
+  <div class="pulse" id="pulse" title="Haz clic para escuchar"></div>
+
+  <h1>Sinú <span>Groove</span></h1>
+  <div class="subtitle">PORRO · ALTERNATIVO · CARIBE</div>
+
+  <div class="manifesto" id="manifesto">
+    El porro no se queda quieto.  
+    Desde el río Sinú, el ritmo responde.
+  </div>
+
+  <div class="quote" id="quote">
+    Haz clic. Escucha. Siente.
+  </div>
+
+  <footer>
+    © 2026 · SINÚ GROOVE · Ritual sonoro
+  </footer>
+
+</section>
+
+<!-- 🔊 AUDIO REAL -->
+<audio id="porroAudio" preload="auto">
+  <source src="audio/sinu-groove-demo.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== CANVAS ===== */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let w, h, t = 0;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+function draw(amplitude = 20) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.beginPath();
+  ctx.moveTo(0, h / 2);
+
+  for (let x = 0; x < w; x++) {
+    const y = h / 2 + Math.sin(x * 0.01 + t) * amplitude;
+    ctx.lineTo(x, y);
+  }
+
+  ctx.strokeStyle = "rgba(212,175,55,0.35)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  t += 0.05;
+}
+
+let waveAmp = 20;
+function animate() {
+  draw(waveAmp);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ===== AUDIO ===== */
+const audio = document.getElementById("porroAudio");
+
+/* ===== TEXTOS ===== */
+const mensajes = [
+  "El porro también muta.",
+  "Tradición que respira presente.",
+  "Desde el Sinú, el pulso vive.",
+  "Caribe que no se queda quieto.",
+  "Ritual sonoro en movimiento."
+];
+
+const frases = [
+  "🥁 El tambor despierta",
+  "🌊 El río responde",
+  "🎺 Memoria viva",
+  "🔥 Groove caribe",
+  "✨ Sonido ritual"
+];
+
+let i = 0;
+
+/* ===== INTERACCIÓN ===== */
+const pulse = document.getElementById("pulse");
+
+pulse.addEventListener("click", () => {
+  audio.currentTime = 0;
+  audio.play();
+
+  document.getElementById("manifesto").innerText = mensajes[i];
+  document.getElementById("quote").innerText = frases[i];
+
+  waveAmp = 55;
+  pulse.style.boxShadow = "0 0 80px rgba(212,175,55,0.9)";
+
+  setTimeout(() => {
+    waveAmp = 20;
+    pulse.style.boxShadow = "0 0 50px rgba(212,175,55,0.6)";
+  }, 400);
+
+  i = (i + 1) % mensajes.length;
+});
+</script>
+
+</body>
+</html>
